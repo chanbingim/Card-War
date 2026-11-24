@@ -4,15 +4,28 @@
   "products": [
     {
       "productId": "com.example.game.gem_pack_500",
+      "price": 499,
+      "type": "Gem",
       "grants": [
-        { "itemId": "gem", "quantity": 500 }
+        {
+          "itemId": "gem",
+          "quantity": 500
+        }
       ]
     },
     {
       "productId": "com.example.game.starter_pack_001",
+      "price": 999,
+      "type": "Package",
       "grants": [
-        { "itemId": "gem", "quantity": 500 },
-        { "itemId": "gold", "quantity": 10000 }
+        {
+          "itemId": "gem",
+          "quantity": 500
+        },
+        {
+          "itemId": "gold",
+          "quantity": 10000
+        }
       ]
     }
   ]

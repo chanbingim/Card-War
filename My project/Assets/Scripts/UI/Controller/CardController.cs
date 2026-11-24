@@ -41,11 +41,11 @@ public class CardController : MonoBehaviour
 
     private void Remove_Card(UseCardEvent card)
     {
-        if (card.ContollerIdx < 0)
+        if (card.CardController == null)
             return;
 
-        var UICard = _cardList[card.ContollerIdx];
-        _cardList.RemoveAt(card.ContollerIdx);
+        var UICard = card.CardController;
+        _cardList.Remove(card.CardController);
 
         UICard.Close();
         Destroy(UICard.gameObject);

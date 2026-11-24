@@ -5,17 +5,11 @@ namespace TurnCardGame.Data
 {
     public class UI_CardData
     {
-        public int               HandIndex;
-        public int               ControllerIdx;
         public int               CardID;
-
         public readonly CardData CardData;
 
-        public UI_CardData(int idx, int ID)
+        public UI_CardData(int ID)
         {
-            HandIndex = idx;
-            CardID = ID;
-
             var DataMgr = DataManager.instance;
             if (DataMgr == null)
                 CardData = null;

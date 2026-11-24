@@ -116,7 +116,6 @@ public class BattlePlayerData : TurnParticipantBase
     public UI_CardData DrawCard()
     {
         int ID = 0;
-        int HandIndex = -1;
 
         if (Decks.Count > 0)
         {
@@ -125,11 +124,10 @@ public class BattlePlayerData : TurnParticipantBase
 
             if (Hands.Count < GAME_CONST.Const.MAX_HAND)
             {
-                HandIndex = Hands.Count;
-                Hands.Add(new UI_CardData(HandIndex, ID));
+                Hands.Add(new UI_CardData(ID));
             }
             else
-                return new UI_CardData(HandIndex, ID);
+                return new UI_CardData(ID);
         }
 
         if (ID <= 0)
@@ -167,9 +165,9 @@ public class BattlePlayerData : TurnParticipantBase
                 card.Target.ApplyCardEffect(card.UseCard);
             }
 
-            var CardAct = new CardAction(PlayerTurnIndex, card.Target, Hands[card.HandIdx], EACTION_TYPE.USE_CARD);
+            var CardAct = new CardAction(PlayerTurnIndex, card.Target, card.CardController._Data, EACTION_TYPE.USE_CARD);
             EventBus.Publish<CardActionEvent>(new CardActionEvent(CardAct));
-            Hands.RemoveAt(card.HandIdx);
+            Hands.Remove(card.CardController._Data);
         }
     }
 

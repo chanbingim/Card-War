@@ -1,12 +1,11 @@
 
 using DG.Tweening;
 using Spine;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.U2D;
 using UnityEngine.UI;
 
-public class TurnActionSlot : BaseSlot
+public class TurnActionSlot : RecycleScrollItem
 {
     [Header("UI ¿¬°á")]
     public float        _DurAnimtime;
@@ -17,15 +16,9 @@ public class TurnActionSlot : BaseSlot
 
     private CharacterAction _Data = null;
 
-    public void Awake()
-    {
-
-    }
-
-    public void SetData(CharacterAction data, Vector2 Position, bool bIsAnimPlay)
+    public void SetData(CharacterAction data, Vector2 Pos, bool IsAnimPlay)
     {
         _Data = data;
-
         try
         {
             var DataMgr = DataManager.instance;
@@ -37,13 +30,8 @@ public class TurnActionSlot : BaseSlot
             if (data.ActType == EACTION_TYPE.USE_CARD)
             {
                 var Data = _Data as CardAction;
-              
                 _Image.sprite = Data.CardData.CardData.Icon;
-                if (bIsAnimPlay)
-                {
-                    _RectTransform.DOKill();
-                    _RectTransform.DOAnchorPos(Position, _DurAnimtime);
-                }
+
             }
             else if (data.ActType == EACTION_TYPE.ATTACK)
             {
@@ -60,37 +48,20 @@ public class TurnActionSlot : BaseSlot
                
                 _Image.sprite = atlas.GetSprite(AssetRef.SubObjectName);
                 _ActionIcon.gameObject.SetActive(true);
-                if (bIsAnimPlay)
-                {
-                    _RectTransform.DOKill();
-                    _RectTransform.DOAnchorPos(Position, _DurAnimtime);
-                }
             }
+
+            if (IsAnimPlay)
+            {
+                _RectTransform.DOKill();
+                _RectTransform.DOAnchorPos(Pos, 0.5f);
+            }
+            else
+                _RectTransform.anchoredPosition = Pos;
         }
         catch (System.Exception msg)
         {
             Debug.LogException(msg);
         }
-    }
-
-    protected override void HoverEnter()
-    {
-        base.HoverEnter();
-    }
-
-    protected override void HoverExit()
-    {
-        base.HoverExit();
-    }
-
-    protected override void Drop()
-    {
-        base.Drop();
-    }
-
-    protected override void Swap(BaseSlot target)
-    {
-        base.Swap(target);
     }
 
     private void OnDisable()
@@ -99,9 +70,8 @@ public class TurnActionSlot : BaseSlot
         transform.DOKill();
     }
 
-    protected override void OnDestroy()
+    protected void OnDestroy()
     {
         _RectTransform.DOKill();
-        base.OnDestroy();
     }
 }

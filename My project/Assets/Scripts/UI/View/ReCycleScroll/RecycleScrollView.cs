@@ -1,14 +1,15 @@
+using DG.Tweening;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-public abstract class RecycleScrollView<T> : UIBase
+public class RecycleScrollView<T>
 {
     [Header("UI 연결")]
     public ScrollRect           _ScrollRect;        //ScrollView에 있는 ScrollRect
     public RectTransform        _Content;           // view아래의 Content. 
-    public GameObject           _Reuseable_Item;    // 아이템 prefab
+    public RecycleScrollItem    _Reuseable_Item;    // 아이템 prefab
 
     [Header("세팅 값")]
     public int _itemHeight = 100;                   //아이템 높이
@@ -17,17 +18,16 @@ public abstract class RecycleScrollView<T> : UIBase
     public Vector2 _Offset = Vector2.zero;
 
     protected int _prevStartIndex = -1; //스크롤 시 이전 Index에서 변화가 있는지 체크용.
-    protected List<GameObject> _pooledItems = new List<GameObject>(); //프리팹 풀링용도
+
+    public IReadOnlyList<RecycleScrollItem> pooledItems => _pooledItems;
+    protected List<RecycleScrollItem> _pooledItems = new List<RecycleScrollItem>(); //프리팹 풀링용도
+
     protected IReadOnlyList<T> _datas = Array.Empty<T>();
 
     public void ChangeValue(Vector2 Value)
     {
-        RefreshView();
-    }
-
-    protected override void OnDestroy()
-    {
-        base.OnDestroy();
+        if(_datas != null)
+            RefreshView();
     }
 
     protected void ComputeRectSize()
@@ -37,7 +37,7 @@ public abstract class RecycleScrollView<T> : UIBase
         _Content.sizeDelta = new Vector2(_Content.sizeDelta.x, contentHeight);
     }
 
-    protected virtual void Init(IReadOnlyList<T> datas)
+    public virtual void Init(IReadOnlyList<T> datas)
     {
         for (int i = 0; i < _visibleCount; i++)
         {
@@ -45,17 +45,39 @@ public abstract class RecycleScrollView<T> : UIBase
             var rt = item.GetComponent<RectTransform>();
             rt.sizeDelta = new Vector2(rt.rect.width, _itemHeight);
 
-            item.SetActive(false);
+            item.gameObject.SetActive(false);
             _pooledItems.Add(item);
         }
 
         _ScrollRect.onValueChanged.AddListener(ChangeValue);
+        ChangeDatas(datas);
+    }
+
+    public float GetVerticalScrollValue()
+    {
+        return _ScrollRect.verticalScrollbar.value;
+    }
+
+    public void ChangeDatas(IReadOnlyList<T> datas, bool IdxReset = true)
+    {
         _datas = datas;
 
-        if(_datas != null)
+        if(IdxReset)
+        {
+            _prevStartIndex = -1;
+            _Content.anchoredPosition = new Vector2(_Content.anchoredPosition.x, 0f);
+            _ScrollRect.verticalScrollbar.value = 0f;
+        }
+
+        if (_datas != null)
         {
             ComputeRectSize();
             RefreshView();
+        }
+        else
+        {
+            foreach(var item in _pooledItems)
+                item.gameObject.SetActive(false);
         }
     }
 
@@ -69,8 +91,8 @@ public abstract class RecycleScrollView<T> : UIBase
             return;
 
         float Startsize = (_itemHeight + _spacing) * 0.5f;
-
         _prevStartIndex = startIndex;
+
         for (int i = 0; i < _pooledItems.Count; i++)
         {
             int dataIndex = startIndex + i;
@@ -79,14 +101,14 @@ public abstract class RecycleScrollView<T> : UIBase
             //dataIndex가 유효 범위에 있는지 확인
             if (dataIndex >= 0 && dataIndex < _datas.Count)
             {
-                go.SetActive(true);
-                var rt = go.GetComponent<RectTransform>();
+                go.gameObject.SetActive(true);
+
                 float anchoredY = -dataIndex * (_itemHeight + _spacing) - Startsize;
-                rt.anchoredPosition = new Vector2(0, anchoredY) + _Offset;
+                go.Init(_datas[dataIndex], new Vector2(0, anchoredY) + _Offset);
             }
             else //데이터 범위 초과한 gameObject들은 active false.
             {
-                go.SetActive(false);
+                go.gameObject.SetActive(false);
             }
         }
     }

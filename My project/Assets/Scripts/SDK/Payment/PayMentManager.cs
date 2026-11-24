@@ -128,9 +128,17 @@ public class PayMentManager : MonoBehaviour
         }
     }
 
-    public List<CurrencyProduct> RequestItemList(ECurrency ItemCurrency)
+    public async UniTask<IReadOnlyList<RewardProductData>> RequestItemList(ECurrency ItemCurrency)
     {
-        return null;
+        var result = await CloudCodeService.Instance.CallModuleEndpointAsync<List<RewardProductData>>(
+               "IapFulfillment",
+               "RequestItemList",
+                new Dictionary<string, object>
+                {
+                    { "ProductType", (int)ItemCurrency }
+                });
+
+        return result;
     }
 
     // Every store's purchases arrive here, with the name of the store the player paid through.

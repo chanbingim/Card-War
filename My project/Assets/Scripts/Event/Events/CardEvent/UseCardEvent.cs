@@ -5,42 +5,37 @@ public readonly struct UseCardEvent
     public readonly bool          IsAll;
     public readonly Character     Target;
 
-    public readonly int           ContollerIdx;
-    public readonly int           HandIdx;
+    public readonly CardUI        CardController;
     public readonly CardData      UseCard;
 
-    public UseCardEvent(Character target, int handIdx, int contollerIdx, CardData data)
+    public UseCardEvent(Character target, CardUI cardController, CardData data)
     {
         IsAll = false;
-        HandIdx = handIdx;
-        ContollerIdx = contollerIdx;
+        CardController = cardController;
         Target = target;
         UseCard = data;
     }
 
-    public UseCardEvent(Character target, int handIdx, CardData data)
+    public UseCardEvent(Character target, CardData data)
     {
         IsAll = false;
-        HandIdx = handIdx;
-        ContollerIdx = -1;
+        CardController = null;
         Target = target;
         UseCard = data;
     }
 
-    public UseCardEvent(int handIdx, int contollerIdx, CardData data)
+    public UseCardEvent(CardUI cardController, CardData data)
     {
         IsAll = true;
-        HandIdx = handIdx;
-        ContollerIdx = contollerIdx;
+        CardController = cardController;
         Target = null;
         UseCard = data;
     }
 
-    public UseCardEvent(int handIdx, CardData data)
+    public UseCardEvent(CardData data)
     {
         IsAll = true;
-        HandIdx = handIdx;
-        ContollerIdx = -1;
+        CardController = null;
         Target = null;
         UseCard = data;
     }

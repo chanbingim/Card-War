@@ -58,6 +58,15 @@ public sealed class IapFulfillmentHandler
         }
     }
 
+    [CloudCodeFunction("RequestItemList")]
+    public async Task<List<RewardProductData>> RequestItemList(
+        IExecutionContext context,
+        int ProductType)
+    {
+        var Type = (EProuctsType)ProductType;
+        return RewardCatalog.GetProductsForType(Type);
+    }
+
     private static void ValidateRequest(IExecutionContext context, string orderId)
     {
         if (string.IsNullOrWhiteSpace(context.PlayerId))

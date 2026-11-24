@@ -1,4 +1,4 @@
-using GAME_CONST;
+ï»¿using GAME_CONST;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,13 +8,14 @@ using Debug = UnityEngine.Debug;
 [System.Serializable]
 public enum ECurrency
 {
-    Gold,          // ±âº» °ñµå
-    Cash,          // À¯·á ÀçÈ­(Ä³½Ã, º¸¼® µî)
-    Energy,        // Çàµ¿·Â / ½ºÅÂ¹Ì³ª
-    Ticket,        // »Ì±â±Ç
-    Key,           // ´øÀü ÀÔÀå Å°
-    Package,       // ÆĞÅ°Áö
-    Token,         // ÀÌº¥Æ® ÅäÅ«
+    Gold,          // ê¸°ë³¸ ê³¨ë“œ
+    Cash,          // ìœ ë£Œ ì¬í™”(ìºì‹œ, ë³´ì„ ë“±)
+    Energy,        // í–‰ë™ë ¥ / ìŠ¤íƒœë¯¸ë‚˜
+    Ticket,        // ë½‘ê¸°ê¶Œ
+    Key,           // ë˜ì „ ì…ì¥ í‚¤
+    Package,       // íŒ¨í‚¤ì§€
+    Token,         // ì´ë²¤íŠ¸ í† í°
+    Gem,           // ë³´ì„ ì¬í™”
     END,
 }
 
@@ -78,10 +79,10 @@ public class PlayerData
     private List<DeckEntry>     _Decks = null;
     private List<int>           _PlayerParty = null;
 
-    // ÇÃ·¹ÀÌ¾î°¡ ½ÀµæÇÑ Ä«µåÀÇ Á¾·ù ¹× °³¼ö
+    // ï¿½Ã·ï¿½ï¿½Ì¾î°¡ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Ä«ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
     private Dictionary<int, int>        _Collections = new Dictionary<int, int>();
 
-    // ½ºÅ×ÀÌÁö Å¬¸®¾î Á¤º¸
+    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Å¬ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
     private Dictionary<int, StageData>  _stageDatas = new Dictionary<int, StageData>();
 
     public PlayerData()
@@ -95,6 +96,7 @@ public class PlayerData
         EventBus.Subscribe<StageClearEvent>(ClearStage);
         var stageData = new StageData(1, 3, true);
 
+        _PlayerParty = new List<int>(GAME_CONST.Const.MaxPartyCount);
         for (int i = 0; i < Const.MaxPartyCount; i++)
             _PlayerParty.Add(-1);
     }
@@ -240,7 +242,7 @@ public class PlayerData
     #endregion
 
     #region Currency Func
-    // ÇØ´çÇÏ´Â ÀçÈ­ÀÇ º¸À¯·®À» °¡Á®¿Â´Ù.
+    // ï¿½Ø´ï¿½ï¿½Ï´ï¿½ ï¿½ï¿½È­ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Â´ï¿½.
     public int GetCurrency(ECurrency Type) 
     {
         int idx = (int)Type;
@@ -250,7 +252,7 @@ public class PlayerData
         return _Currency[idx];
     }
 
-    // ÀçÈ­½Àµæ¿¡ ¼º°øÇÏ¸é ÇØ´çÇÏ´Â ÀçÈ­ÀÇ °ªÀ» ¾Ë·ÁÁØ´Ù.
+    // ï¿½ï¿½È­ï¿½ï¿½ï¿½æ¿¡ ï¿½ï¿½ï¿½ï¿½ï¿½Ï¸ï¿½ ï¿½Ø´ï¿½ï¿½Ï´ï¿½ ï¿½ï¿½È­ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ë·ï¿½ï¿½Ø´ï¿½.
     public int ADDCurrency(ECurrency Type, int Value, int ErrorCode)
     {
         if(ErrorCode != 0)

@@ -79,6 +79,7 @@
     <Compile Include="Assets\Scripts\UI\View\FadeUI.cs" />
     <Compile Include="Assets\Scripts\UI\Components\Button\SceneMoveComponent.cs" />
     <Compile Include="Assets\Scripts\Data\CashItem\CurrencyProductData.cs" />
+    <Compile Include="Assets\Scripts\UI\View\TurnUI\TurnHistoryScrollView.cs" />
     <Compile Include="Assets\Scripts\UI\Components\Animation\UITransformAnimation.cs" />
     <Compile Include="Assets\Scripts\System\UIManager.cs" />
     <Compile Include="Assets\Scripts\UI\View\GameResultUI.cs" />
@@ -93,6 +94,7 @@
     <Compile Include="Assets\Scripts\System\DataManager.cs" />
     <Compile Include="Assets\Scripts\Data\CardData\CardData.cs" />
     <Compile Include="Assets\Scripts\UI\View\CardUI.cs" />
+    <Compile Include="Assets\Scripts\UI\Controller\TurnHistoryController.cs" />
     <Compile Include="Assets\Scripts\SDK\Payment\TestWebHook.cs" />
     <Compile Include="Assets\Scripts\UI\View\Slot\InventorySlot.cs" />
     <Compile Include="Assets\Scripts\Utility\Radnom\CryptoRandom.cs" />
@@ -143,6 +145,7 @@
     <Compile Include="Assets\Scripts\Game\AI\BT_Node\AttackActionNode.cs" />
     <Compile Include="Assets\Scripts\UI\View\DamageFont\DamageFont.cs" />
     <Compile Include="Assets\Scripts\Abstract\AdderssableCreateFactory.cs" />
+    <Compile Include="Assets\Scripts\UI\View\ReCycleScroll\ScrollView\RecycleScrollItem.cs" />
     <Compile Include="Assets\Scripts\Data\CardData\Runtime\RuntimeCardData.cs" />
     <Compile Include="Assets\Scripts\Enum\UIEnum.cs" />
     <Compile Include="Assets\Scripts\Event\EventBus.cs" />
@@ -156,7 +159,6 @@
     <Compile Include="Assets\Scripts\Game\AI\AIController.cs" />
     <Compile Include="Assets\Scripts\Event\Events\CardEvent\CardDrawEvent.cs" />
     <Compile Include="Assets\Scripts\Utility\XMLReader\XmlDataLoader.cs" />
-    <Compile Include="Assets\Scripts\UI\View\TurnUI\TurnHistoryUI.cs" />
     <Compile Include="Assets\Scripts\Event\Events\CardEvent\UseCardEvent.cs" />
     <Compile Include="Assets\Scripts\System\Action\ActionSystem.cs" />
     <Compile Include="Assets\Scripts\System\BattleSystem\BattleCardManager.cs" />
@@ -261,7 +263,6 @@
     <None Include="Assets\Prefabs\GroundFog\GroundFogParticle.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Surface.shader" />
     <None Include="Assets\Effect\Hit Impact Effects\Readme.txt" />
-    <None Include="Assets\AddressableAssetsData\link.xml" />
     <None Include="Assets\Spine2D Knight Character Animation Pack\Exports\json_export\Knight.atlas.txt" />
     <None Include="Assets\TextMesh Pro\Sprites\EmojiOne Attribution.txt" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_Bitmap-Custom-Atlas.shader" />

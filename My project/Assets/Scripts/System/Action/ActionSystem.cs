@@ -22,12 +22,12 @@ public class ActionSystem
         {
             case ETargetType.FriendlySelf:
             case ETargetType.EnemySelf:
-                EventBus.Publish<UseCardEvent>(new UseCardEvent(Target, UICard._Data.HandIndex, UICard._ControllerIdx, UseCard));
+                EventBus.Publish<UseCardEvent>(new UseCardEvent(Target, UICard, UseCard));
                 break;
 
             case ETargetType.FriendlyAll:
             case ETargetType.EnemyAll:
-                EventBus.Publish<UseCardEvent>(new UseCardEvent(UICard._Data.HandIndex, UICard._ControllerIdx, UseCard));
+                EventBus.Publish<UseCardEvent>(new UseCardEvent(UICard, UseCard));
                 break;
         }
 
@@ -53,12 +53,12 @@ public class ActionSystem
         {
             case ETargetType.FriendlySelf:
             case ETargetType.EnemySelf:
-                EventBus.Publish<UseCardEvent>(new UseCardEvent(Target, HandIdx, UseCard));
+                EventBus.Publish<UseCardEvent>(new UseCardEvent(Target, UseCard));
                 break;
 
             case ETargetType.FriendlyAll:
             case ETargetType.EnemyAll:
-                EventBus.Publish<UseCardEvent>(new UseCardEvent(HandIdx, UseCard));
+                EventBus.Publish<UseCardEvent>(new UseCardEvent(UseCard));
                 break;
         }
 

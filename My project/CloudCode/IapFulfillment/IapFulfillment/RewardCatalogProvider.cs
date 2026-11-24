@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace IapFulfillment;
 
@@ -7,6 +8,7 @@ public sealed class RewardCatalogProvider
 {
     private const string ResourceName = "IapFulfillment.Data.CurrencyProductGrants.json";
     private readonly Dictionary<string, List<RewardDefinition>> _rewardsBySku;
+    private readonly Dictionary<EProuctsType, List<RewardProductData>> _productItems = new();
 
     public RewardCatalogProvider()
     {
@@ -26,7 +28,42 @@ public sealed class RewardCatalogProvider
         }).ToList();
     }
 
-    private static Dictionary<string, List<RewardDefinition>> Load()
+    public List<RewardProductData> GetProductsForType(EProuctsType type)
+    {
+        if (!_productItems.TryGetValue(type, out List<RewardProductData>? products))
+            return null;
+
+        return products.ToList();
+    }
+
+    /// <summary>Returns product records and their SKU values for one product type.</summary>
+    public ProductSkuListResult GetProductsAndSkusForType(EProuctsType type)
+    {
+        return CreateProductSkuList(GetProductsForType(type));
+    }
+
+    /// <summary>Returns every product record and its SKU values.</summary>
+    public ProductSkuListResult GetAllProductsAndSkus()
+    {
+        List<RewardProductData> products = _productItems.Values
+            .SelectMany(items => items)
+            .GroupBy(product => product.ProductId, StringComparer.Ordinal)
+            .Select(group => group.First())
+            .ToList();
+
+        return CreateProductSkuList(products);
+    }
+
+    private static ProductSkuListResult CreateProductSkuList(List<RewardProductData> products)
+    {
+        return new ProductSkuListResult
+        {
+            Products = products,
+            SkuList = products.Select(product => product.ProductId).ToList()
+        };
+    }
+
+    private Dictionary<string, List<RewardDefinition>> Load()
     {
         using Stream stream = typeof(RewardCatalogProvider).Assembly
             .GetManifestResourceStream(ResourceName)
@@ -34,10 +71,15 @@ public sealed class RewardCatalogProvider
 
         RewardCatalogDocument catalog = JsonSerializer.Deserialize<RewardCatalogDocument>(
             stream,
-            new JsonSerializerOptions { PropertyNameCaseInsensitive = true })
+            new JsonSerializerOptions
+            {
+                PropertyNameCaseInsensitive = true,
+                Converters = { new JsonStringEnumConverter() }
+            })
             ?? throw new InvalidOperationException("Reward catalog JSON is empty or invalid.");
 
         var result = new Dictionary<string, List<RewardDefinition>>(StringComparer.Ordinal);
+
         foreach (RewardProductData product in catalog.Products)
         {
             string sku = product.ProductId.Trim();
@@ -65,11 +107,26 @@ public sealed class RewardCatalogProvider
 
             if (rewards.Count == 0)
                 throw new InvalidOperationException($"Reward catalog has no grants for SKU {sku}.");
-            result.Add(sku, rewards);
+
+            if (!_productItems.TryGetValue(product.Type, out List<RewardProductData>? products))
+            {
+                products = new List<RewardProductData>();
+                _productItems.Add(product.Type, products);
+            }
+            products.Add(product);
+
+            if (!result.TryAdd(sku, rewards))
+                throw new InvalidOperationException($"Duplicate SKU in reward catalog: {sku}");
         }
 
         return result;
     }
+}
+
+public sealed class ProductSkuListResult
+{
+    public List<RewardProductData> Products { get; set; } = new();
+    public List<string> SkuList { get; set; } = new();
 }
 
 public sealed class RewardCatalogDocument
@@ -79,9 +136,24 @@ public sealed class RewardCatalogDocument
     public List<RewardProductData> Products { get; set; } = new();
 }
 
+public enum EProuctsType
+{
+    Gold,
+    Cash,
+    Energy,
+    Ticket,
+    Key,
+    Package,
+    Token,
+    Gem,
+    END,
+}
+
 public sealed class RewardProductData
 {
     public string ProductId { get; set; } = string.Empty;
+    public int Price { get; set; } = int.MinValue;
+    public EProuctsType Type { get; set; } = EProuctsType.END;
     public List<RewardGrantData> Grants { get; set; } = new();
 }
 

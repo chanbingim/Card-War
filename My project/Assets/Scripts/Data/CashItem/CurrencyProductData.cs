@@ -1,39 +1,32 @@
 ﻿using System;
+using System.Collections.Generic;
 
-[Serializable]
-public struct CurrencyProduct
+public sealed class RewardCatalogDocument
 {
-    public string productId;
-    public string productType;
-    public bool enabled;
-
-    public string displayName;
-    public string description;
-    public string icon;
-    public int sortOrder;
-
-    public string currency;
-    public int price;
-
-    public CurrencyProductGrant[] grants;
-
-    // 0이면 구매 제한 없음
-    public int purchaseLimit;
+    public int SchemaVersion { get; set; }
+    public string CatalogVersion { get; set; } = string.Empty;
+    public List<RewardProductData> Products { get; set; } = new();
 }
 
-[Serializable]
-public struct CurrencyProductGrant
+public sealed class RewardProductData
 {
-    public string   itemId;
-    public int      quantity;
+    public string ProductId { get; set; } = string.Empty;
+    public int Price { get; set; } = int.MinValue;
+    public ECurrency Type { get; set; } = ECurrency.END;
+    public List<RewardGrantData> Grants { get; set; } = new();
 }
 
-[Serializable]
-public struct CurrencyProductCatalog
+public sealed class RewardGrantData
 {
-    public int schemaVersion;
-    public string catalogVersion;
-    public CurrencyProduct[] products;
+    public string ItemId { get; set; } = string.Empty;
+    public int Quantity { get; set; }
+}
+
+public sealed class GrantedReward
+{
+    public string Type { get; set; } = string.Empty;
+    public string ItemId { get; set; } = string.Empty;
+    public int Amount { get; set; }
 }
 
 [Serializable]
