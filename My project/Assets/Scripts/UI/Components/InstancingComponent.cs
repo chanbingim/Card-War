@@ -52,6 +52,16 @@ public class InstancingComponent : MonoBehaviour
         _Material.SetBuffer("_InstanceBuffer", _InstanceBuffer);
     }
 
+    public void SetPropertyBlock(MaterialPropertyBlock propertyBlock)
+    {
+        if (_renderParams.matProps != propertyBlock)
+        {
+            _PropertyBlock = propertyBlock;
+            _PropertyBlock.SetBuffer("_InstanceBuffer", _InstanceBuffer);
+            _renderParams.matProps = _PropertyBlock;
+        }
+    }
+
     public void OnDraw()
     {
         if (_Args[1] <= 0)

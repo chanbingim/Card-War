@@ -7,6 +7,7 @@ using Spine.Unity;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using TurnCardGame.Data;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -256,6 +257,18 @@ public class Character : MonoBehaviour, IActionDragHandler
 
         DataManager.instance.TryCameraData(AttackerSkill.TargetCameraShakeId, out var Data);
         BattleMgr.ShakeCamera("MainCam", Data, false);
+
+        Sequence AnimationSequence = DOTween.Sequence().SetTarget(this);
+
+        var BasePosition = transform.position;
+
+        float offset = bIsLeft ? -1f : 1f;
+        var BackVec = offset * transform.right * 0.5f;
+        var targetPosition = BackVec + BasePosition;
+
+        AnimationSequence.Append(transform.DOMove(targetPosition, 0.2f).SetEase(Ease.OutCubic));
+        AnimationSequence.Append(transform.DOMove(BasePosition, 0.4f).SetEase(Ease.OutCubic));
+
         _RimLightRender?.Play();
     }
 

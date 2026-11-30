@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.UI;
+using GamePlay.Enum;
 
 public sealed class PartyInfoView : MonoBehaviour
 {
@@ -9,41 +10,47 @@ public sealed class PartyInfoView : MonoBehaviour
         public int      ChracterID;
     }
 
-    public event Action<int>            m_OnClicked;
+    public event Action<EFormation>          m_OnClicked;
+    public int  CharacterId { get; private set; } = -1;
     public bool bIsEnable { get; private set; }
 
-    [SerializeField] private Image      m_CharacterIcon;
     [SerializeField] private Image      m_PartyAddIcon;
 
     [SerializeField] private Text       m_NameTxt;
     [SerializeField] private Text       m_HPTxt;
     [SerializeField] private Text       m_AttackTxt;
 
-    private int m_Index = -1;
+    private   SpineView    m_SpineViewer;
+    EFormation eFormation = EFormation.END;
 
-
-    private void Awake()
+    public void Init()
     {
+        m_SpineViewer = GetComponentInChildren<SpineView>();
         Button button = GetComponentInChildren<Button>();
 
         button.onClick.AddListener(OnClicked);
-        OnChangeValue(-1);
     } 
 
     private void OnDestroy()
     {
         Button button = GetComponentInChildren<Button>();
-
         button.onClick.RemoveListener(OnClicked);
     }
 
+    public void BindFormationType(EFormation Type) => eFormation = Type;
+
     public void OnChangeValue(int CharacterID)
     {
+        this.CharacterId = CharacterID;
         if(CharacterID == -1)
         {
             VisibleChildText(false);
             m_PartyAddIcon.gameObject.SetActive(true);
-            m_CharacterIcon.gameObject.SetActive(false);
+
+            if (m_SpineViewer == null)
+                return;
+
+            m_SpineViewer.gameObject.SetActive(false);
             bIsEnable = false;
         }
         else
@@ -60,7 +67,8 @@ public sealed class PartyInfoView : MonoBehaviour
             bIsEnable = true;
 
             m_PartyAddIcon.gameObject.SetActive(false);
-            m_CharacterIcon.gameObject.SetActive(true);
+            m_SpineViewer.gameObject.SetActive(true);
+            m_SpineViewer.Init(CharacterData.Item1);
 
             m_NameTxt.text = CharacterData.Item2.NameKo;
             m_HPTxt.text = CharacterData.Item2.MaxHp.ToString();
@@ -78,6 +86,6 @@ public sealed class PartyInfoView : MonoBehaviour
 
     private void OnClicked()
     {
-        m_OnClicked.Invoke(m_Index);
+        m_OnClicked.Invoke(eFormation);
     }
 }

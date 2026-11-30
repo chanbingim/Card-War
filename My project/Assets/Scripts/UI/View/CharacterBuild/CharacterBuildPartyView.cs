@@ -1,8 +1,10 @@
+using Cysharp.Threading.Tasks.Triggers;
+using GAME_CONST;
+using GamePlay.Enum;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-using GAME_CONST;
 using static PartyInfoView;
 
 public sealed class CharacterBuildPartyView : MonoBehaviour
@@ -11,7 +13,7 @@ public sealed class CharacterBuildPartyView : MonoBehaviour
     [SerializeField] private List<PartyInfoView>    PartyInfos;
     [SerializeField] private CharacterSelectorView  Selector;
 
-    private int selectedSlot;
+    private EFormation selectedSlot;
 
     private void Awake()
     {
@@ -24,6 +26,14 @@ public sealed class CharacterBuildPartyView : MonoBehaviour
         var GameClientMgr = GameClientManager.instance;
         if (GameClientMgr == null)
             return;
+
+        EFormation Type = EFormation.Back_Upper;
+        foreach (var view in PartyInfos)
+        {
+            view.BindFormationType(Type);
+            view.Init();
+            Type++;
+        }
 
         GameClientMgr._playerData.OnCharacterParty += OnChangePartyData;
         Selector.OnSelectCharacter += OnSelectCahracterID;
@@ -45,9 +55,18 @@ public sealed class CharacterBuildPartyView : MonoBehaviour
         Selector.OnSelectCharacter -= OnSelectCahracterID;
     }
 
-    private void Open(int idx)
+    private void OnEnable()
     {
-        selectedSlot = idx;
+        var ClientMgr = GameClientManager.instance;
+        if (ClientMgr == null)
+            return;
+
+        OnChangePartyData(ClientMgr._playerData.PlayerParty);
+    }
+
+    private void Open(EFormation eFormation)
+    {
+        selectedSlot = eFormation;
         Selector.Open();
     }
 
@@ -64,7 +83,7 @@ public sealed class CharacterBuildPartyView : MonoBehaviour
     private void OnSelectCahracterID(int ID)
     {
         var GameClientMgr = GameClientManager.instance;
-        if (GameClientMgr != null)
+        if (GameClientMgr == null)
             return;
 
         GameClientMgr._playerData.RquestADDPartData(selectedSlot, ID);

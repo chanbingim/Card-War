@@ -48,8 +48,19 @@ public class BattlePlayerData : TurnParticipantBase
         Hands = new List<UI_CardData>(GAME_CONST.Const.MAX_HAND);
         IsLocal = IsLocalPlayer;
 
+        var stage = BattleManager.instance.GetCurrentStage();
+        var AddressableMgr = AddressableManager.instance;
+        if (AddressableMgr == null)
+            return;
+
+        var Fomation = AddressableMgr.Get<FormationSO>("Formation/ThreeFormation");
+        int Count = 0;
         TransformParent = new GameObject(Name + "_Party");
-        ADDSamplePlayerData();
+        foreach (var id in playerData.PlayerParty)
+        {
+            Request_ADDParty(id, stage.GetEnemyWorldPosition(Fomation.LocalPosition[Count++]));
+        }
+
         EventBus.Subscribe<ChangeTurnActEvent>(ChangeAttackAble);
     }
 
@@ -78,7 +89,6 @@ public class BattlePlayerData : TurnParticipantBase
         {
             Request_ADDParty(id, stage.GetEnemyWorldPosition(Fomation.LocalPosition[Count++]));
         }
-
         
         EventBus.Subscribe<ChangeTurnActEvent>(ChangeAttackAble);
     }

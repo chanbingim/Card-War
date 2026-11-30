@@ -79,10 +79,8 @@ public class PlayerData
     private List<DeckEntry>     _Decks = null;
     private List<int>           _PlayerParty = null;
 
-    // �÷��̾ ������ ī���� ���� �� ����
     private Dictionary<int, int>        _Collections = new Dictionary<int, int>();
 
-    // �������� Ŭ���� ����
     private Dictionary<int, StageData>  _stageDatas = new Dictionary<int, StageData>();
 
     public PlayerData()
@@ -356,9 +354,9 @@ public class PlayerData
     }
     #endregion
 
-    public void RquestADDPartData(int idx, int CharacterID)
+    public void RquestADDPartData(GamePlay.Enum.EFormation Fomation, int CharacterID)
     {
-        _PlayerParty[idx] = CharacterID;
+        _PlayerParty[(int)Fomation] = CharacterID;
         OnCharacterParty.Invoke(PlayerParty);
     }
 

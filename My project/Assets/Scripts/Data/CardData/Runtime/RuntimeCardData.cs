@@ -61,8 +61,10 @@ namespace TurnCardGame.Data
                 return false;
 
             Icon = IconAtlas.GetSprite(TextureKey);
-            SpriteUV = Utility.GetAtlasUVData(Icon.texture, Icon);
+            if (Icon == null)
+                return false;
 
+            SpriteUV = Utility.GetAtlasUVData(Icon.texture, Icon);
             BuffIcon = IconAtlas.GetSprite(eEffectType.ToString());
             return true;
         }

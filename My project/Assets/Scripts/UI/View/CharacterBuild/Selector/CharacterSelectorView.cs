@@ -1,7 +1,8 @@
 using System;
+using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
-using System.Collections.Generic;
 
 public sealed class CharacterSelectorView : MonoBehaviour
 {
@@ -15,12 +16,29 @@ public sealed class CharacterSelectorView : MonoBehaviour
 
     private void Awake()
     {
-        int Count = 0;
+        var KeyList = DataManager.instance.GetAllCharacterID();
 
         foreach (var item in _CharacterInfoView)
         {
             item.OnClickedCharacter += OnChangeItem;
-            item.Init(Count);
+        }
+    }
+
+    private void OnEnable()
+    {
+        int Count = 0;
+        var KeyList = DataManager.instance.GetAllCharacterID();
+
+        foreach (var item in _CharacterInfoView)
+        {
+            if (Count < KeyList.Count)
+            {
+                item.gameObject.SetActive(true);
+                item.Init(KeyList[Count]);
+            }
+            else
+                item.gameObject.SetActive(false);
+
             Count++;
         }
     }

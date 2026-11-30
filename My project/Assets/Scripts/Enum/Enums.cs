@@ -23,6 +23,14 @@ namespace GamePlay.Enum
         END
     }
 
+    public enum EFormation
+    {
+        Back_Upper = 0,
+        Front = 1,
+        Back_Down = 2,
+        END
+    }
+
     [System.Serializable]
     public enum ETargetType
     {

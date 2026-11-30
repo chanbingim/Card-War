@@ -4,13 +4,14 @@ using System.Text.Json.Serialization;
 namespace IapFulfillment;
 
 /// <summary>Loads the server-owned reward catalog embedded in the Cloud Code module.</summary>
-public sealed class RewardCatalogProvider
+public sealed class CatalogProvider
 {
     private const string ResourceName = "IapFulfillment.Data.CurrencyProductGrants.json";
-    private readonly Dictionary<string, List<RewardDefinition>> _rewardsBySku;
-    private readonly Dictionary<EProuctsType, List<RewardProductData>> _productItems = new();
 
-    public RewardCatalogProvider()
+    private readonly Dictionary<string, List<RewardDefinition>>         _rewardsBySku;
+    private readonly Dictionary<EProuctsType, List<RewardProductData>>  _productItems = new();
+
+    public CatalogProvider()
     {
         _rewardsBySku = Load();
     }
@@ -65,7 +66,7 @@ public sealed class RewardCatalogProvider
 
     private Dictionary<string, List<RewardDefinition>> Load()
     {
-        using Stream stream = typeof(RewardCatalogProvider).Assembly
+        using Stream stream = typeof(CatalogProvider).Assembly
             .GetManifestResourceStream(ResourceName)
             ?? throw new InvalidOperationException($"Embedded reward catalog not found: {ResourceName}");
 
@@ -99,6 +100,7 @@ public sealed class RewardCatalogProvider
                     "gem" => RewardType.Gem,
                     _ => RewardType.Item
                 };
+
                 rewards.Add(new RewardDefinition(
                     type,
                     type == RewardType.Item ? itemId : string.Empty,
@@ -151,6 +153,7 @@ public enum EProuctsType
 
 public sealed class RewardProductData
 {
+    public string catalogId { get; set; } = string.Empty;
     public string ProductId { get; set; } = string.Empty;
     public int Price { get; set; } = int.MinValue;
     public EProuctsType Type { get; set; } = EProuctsType.END;

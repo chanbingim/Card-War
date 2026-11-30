@@ -7,6 +7,9 @@ Shader "Custom/DamageFont"
         _WorldPosition("World Position", Vector) = (0, 0, 0, 0)
         _Scale("Scale", Vector) = (1, 1, 1, 0)
         _ParentAlpha("Parent Alpha", Float) = 1
+        _RotationZ("Rotation Z", Float) = 0
+        _SlashProgress("Slash Progress", Float) = -1
+        _SlashStrength("Slash Strength", Float) = 0
         _Offset("OffsetPos", Vector) = (0, 10, 0, 0)
     }
 
@@ -21,6 +24,8 @@ Shader "Custom/DamageFont"
 
         Pass
         {
+            Blend SrcAlpha OneMinusSrcAlpha
+
             HLSLPROGRAM
 
             #pragma vertex vert
@@ -42,6 +47,7 @@ Shader "Custom/DamageFont"
             {
                 float4 positionHCS : SV_POSITION;
                 float2 uv : TEXCOORD0;
+                float2 localUV : TEXCOORD1;
             };
 
             // ----------------------------------------
@@ -65,6 +71,9 @@ Shader "Custom/DamageFont"
             float4 _Scale;
             float _ParentAlpha;
             float2 _OffsetPos;
+            float _RotationZ;
+            float _SlashProgress;
+            float _SlashStrength;
 
             // ----------------------------------------
             // Texture
@@ -109,8 +118,16 @@ Shader "Custom/DamageFont"
 
                 // 4. 글자별 위치를 World Position에 적용
                 float3 positionWS = _WorldPosition.xyz;
-                positionWS.x += xOffset;
-                positionWS += positionOS.xyz;
+                float2 glyphPosition = float2(xOffset + positionOS.x, positionOS.y);
+                float angle = radians(_RotationZ);
+                float sineAngle = sin(angle);
+                float cosineAngle = cos(angle);
+                float2 rotatedPosition = float2(
+                    glyphPosition.x * cosineAngle - glyphPosition.y * sineAngle,
+                    glyphPosition.x * sineAngle + glyphPosition.y * cosineAngle
+                );
+                positionWS.xy += rotatedPosition;
+                positionWS.z += positionOS.z;
                 positionWS.xy += _OffsetPos.xy;
 
                 // 5. World → Clip
@@ -128,6 +145,7 @@ Shader "Custom/DamageFont"
                 );
 
                 OUT.uv.y = IN.uv.y;
+                OUT.localUV = float2((instanceID + IN.uv.x) / _Count, IN.uv.y);
                 return OUT;
             }
 
@@ -143,9 +161,15 @@ Shader "Custom/DamageFont"
                     IN.uv
                 );
 
-                if (color.a <= 0.1)// || _ParentAlpha <= 0.1)
+                color.a *= _ParentAlpha;
+                float slashDistance = abs(IN.localUV.x + IN.localUV.y * 0.7 - _SlashProgress);
+                float slash = 1.0 - smoothstep(0.018, 0.075, slashDistance);
+                half slashAlpha = slash * _SlashStrength * _ParentAlpha * 0.9;
+                if (color.a <= 0.01 && slashAlpha <= 0.01)
                     discard;
 
+                color.rgb = lerp(color.rgb, half3(1.0, 0.97, 0.84), slash * _SlashStrength);
+                color.a = max(color.a, slashAlpha);
                 return color;
             }
 

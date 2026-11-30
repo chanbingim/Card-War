@@ -28,6 +28,7 @@ public class PayMentManager : MonoBehaviour
     static public PayMentManager Instance => instance;
     static PayMentManager instance = null;
 
+    StringBuilder SelectstoreName = new();
     PurchasingController m_Controller;
     IPaymentOptionProvider m_PurchaseOptions;
     readonly IRemoteCatalogProvider m_Catalog = new RemoteCatalogProvider();
@@ -76,6 +77,7 @@ public class PayMentManager : MonoBehaviour
         m_Controller.OnProductsFetchFailed += OnProductsFetchFailed;
         m_Controller.OnPurchasePending += OnPurchasePending;
         m_Controller.OnPurchasesFetched += OnPurchasesFetched;
+        m_Controller.ProcessPendingOrdersOnPurchasesFetched(true);
         m_Controller.FetchPurchases(PaymentProvider.Name);
 
         // Connects every store on the controller.
@@ -201,11 +203,8 @@ public class PayMentManager : MonoBehaviour
             Debug.Log("Webshop purchase completed");
         }
     }
-    
- 
 
-
-    private  void OnPurchasesFetched(string storeName, Orders orders)
+    private void OnPurchasesFetched(string storeName, Orders orders)
     {
         Debug.Log($"Pending: {orders.PendingOrders.Count}");
         Debug.Log($"Confirmed: {orders.ConfirmedOrders.Count}");
@@ -213,8 +212,11 @@ public class PayMentManager : MonoBehaviour
 
         foreach (var order in orders.PendingOrders)
         {
-            Debug.Log($"{order.Info.TransactionID} : 미지급 주문 처리");   
+            Debug.Log($"{order.Info.TransactionID} : 미지급 주문 처리");
         }
+
+        if(orders.PendingOrders.Count > 0)
+            SelectstoreName.Clear();
     }
 
     void OnProductsFetched(string storeName, List<Product> products) =>
@@ -223,8 +225,15 @@ public class PayMentManager : MonoBehaviour
     void OnProductsFetchFailed(string storeName, ProductFetchFailed failure) =>
         Debug.LogError($"{storeName}: product fetch failed: {failure.FailureReason}");
 
-    void OnStoreDisconnected(string storeName, StoreConnectionFailureDescription description) =>
+    void OnStoreDisconnected(string storeName, StoreConnectionFailureDescription description)
+    {
         Debug.LogError($"{storeName}: store disconnected: {description.message}");
+        if(SelectstoreName.ToString() == storeName)
+        {
+            SelectstoreName.Clear();
+        }
+    }
+
 
     void OnSignedIn() => Debug.Log($"Signed in as {AuthenticationService.Instance.PlayerId}.");
     void OnSignInFailed(RequestFailedException e) => Debug.LogError($"Sign-in failed: {e.Message}");

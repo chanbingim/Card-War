@@ -7,7 +7,7 @@ namespace IapFulfillment;
 public sealed class IapFulfillmentHandler
 {
     private static readonly UnityIapOrderClient OrderClient = new();
-    private static readonly RewardCatalogProvider RewardCatalog = new();
+    private static readonly CatalogProvider RewardCatalog = new();
     private readonly ILogger<IapFulfillmentHandler> _logger;
 
     public IapFulfillmentHandler(ILogger<IapFulfillmentHandler> logger)

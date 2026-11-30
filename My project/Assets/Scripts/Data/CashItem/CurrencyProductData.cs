@@ -10,6 +10,7 @@ public sealed class RewardCatalogDocument
 
 public sealed class RewardProductData
 {
+    public string catalogId { get; set; } = string.Empty;
     public string ProductId { get; set; } = string.Empty;
     public int Price { get; set; } = int.MinValue;
     public ECurrency Type { get; set; } = ECurrency.END;

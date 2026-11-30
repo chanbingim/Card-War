@@ -30,6 +30,11 @@ public class DataManager : MonoBehaviour
     private Dictionary<int, SkillInfo>                           SkillDatas = new();
     private Dictionary<int, CameraShakeProfile>                  CameraShakeDatas = new();
 
+    public List<int> GetAllCharacterID()
+    {
+        return CharacterDatas.Keys.ToList();
+    }
+
     public (CharacterData, CharacterInfo) GetCharacterById(int id)
     {
         if (CharacterDatas.TryGetValue(id, out var data))
