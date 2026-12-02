@@ -465,6 +465,7 @@ MonoBehaviour:
   PickUpWeight: 2
   _PickUpAssetURL: PickUpItem
   _OldPickUpData: []
+  _ceilingCount: 100
 --- !u!4 &125741972
 Transform:
   m_ObjectHideFlags: 0
@@ -2901,7 +2902,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -194, y: 45}
+  m_AnchoredPosition: {x: -216, y: 32}
   m_SizeDelta: {x: 1100, y: 600}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2044743163
@@ -2924,7 +2925,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 131002caf78d39442887c679f2a2be8b, type: 3}
+  m_Sprite: {fileID: -1440720944, guid: cae7a06548d332d439eb6ce1a248feb0, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3121,7 +3122,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1952817238817038306, guid: 143c91f4478d28c4bac1a19ebe5ff3ba, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -50
+      value: -53
       objectReference: {fileID: 0}
     - target: {fileID: 1952817238817038306, guid: 143c91f4478d28c4bac1a19ebe5ff3ba, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -3147,9 +3148,93 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 0.96981126
       objectReference: {fileID: 0}
+    - target: {fileID: 2529268617717809078, guid: 143c91f4478d28c4bac1a19ebe5ff3ba, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2529268617717809078, guid: 143c91f4478d28c4bac1a19ebe5ff3ba, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2529268617717809078, guid: 143c91f4478d28c4bac1a19ebe5ff3ba, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2529268617717809078, guid: 143c91f4478d28c4bac1a19ebe5ff3ba, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3216439073305128441, guid: 143c91f4478d28c4bac1a19ebe5ff3ba, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3463942798808743669, guid: 143c91f4478d28c4bac1a19ebe5ff3ba, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3463942798808743669, guid: 143c91f4478d28c4bac1a19ebe5ff3ba, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3463942798808743669, guid: 143c91f4478d28c4bac1a19ebe5ff3ba, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 360
+      objectReference: {fileID: 0}
+    - target: {fileID: 3463942798808743669, guid: 143c91f4478d28c4bac1a19ebe5ff3ba, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3463942798808743669, guid: 143c91f4478d28c4bac1a19ebe5ff3ba, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4471694267856806962, guid: 143c91f4478d28c4bac1a19ebe5ff3ba, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4471694267856806962, guid: 143c91f4478d28c4bac1a19ebe5ff3ba, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4471694267856806962, guid: 143c91f4478d28c4bac1a19ebe5ff3ba, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4471694267856806962, guid: 143c91f4478d28c4bac1a19ebe5ff3ba, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6593834795432943619, guid: 143c91f4478d28c4bac1a19ebe5ff3ba, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6593834795432943619, guid: 143c91f4478d28c4bac1a19ebe5ff3ba, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6593834795432943619, guid: 143c91f4478d28c4bac1a19ebe5ff3ba, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: 6593834795432943619, guid: 143c91f4478d28c4bac1a19ebe5ff3ba, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6593834795432943619, guid: 143c91f4478d28c4bac1a19ebe5ff3ba, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6798627772103861253, guid: 143c91f4478d28c4bac1a19ebe5ff3ba, type: 3}
       propertyPath: m_Name
       value: PickUpInfo
+      objectReference: {fileID: 0}
+    - target: {fileID: 6944737290275041076, guid: 143c91f4478d28c4bac1a19ebe5ff3ba, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6944737290275041076, guid: 143c91f4478d28c4bac1a19ebe5ff3ba, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3188,6 +3273,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DateComponent
   _Text: {fileID: 3436837990748851754}
+  _Slider: {fileID: 3436837990748851757}
+--- !u!114 &3436837990748851757 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2065888855987580964, guid: 143c91f4478d28c4bac1a19ebe5ff3ba, type: 3}
+  m_PrefabInstance: {fileID: 3436837990748851753}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
 --- !u!1001 &5741116199830451476
 PrefabInstance:
   m_ObjectHideFlags: 0

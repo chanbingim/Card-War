@@ -47,20 +47,22 @@ public class BattlePlayerData : TurnParticipantBase
         Skills = new List<int>(playerData.Skills);
         Hands = new List<UI_CardData>(GAME_CONST.Const.MAX_HAND);
         IsLocal = IsLocalPlayer;
+        TransformParent = new GameObject(Name + "_Party");
 
-        var stage = BattleManager.instance.GetCurrentStage();
+      /*  var stage = BattleManager.instance.GetCurrentStage();
         var AddressableMgr = AddressableManager.instance;
         if (AddressableMgr == null)
             return;
 
         var Fomation = AddressableMgr.Get<FormationSO>("Formation/ThreeFormation");
         int Count = 0;
-        TransformParent = new GameObject(Name + "_Party");
+       
         foreach (var id in playerData.PlayerParty)
         {
             Request_ADDParty(id, stage.GetEnemyWorldPosition(Fomation.LocalPosition[Count++]));
-        }
+        }*/
 
+        ADDSamplePlayerData();
         EventBus.Subscribe<ChangeTurnActEvent>(ChangeAttackAble);
     }
 

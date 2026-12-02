@@ -16,9 +16,7 @@ public sealed class IapFulfillmentHandler
     }
 
     [CloudCodeFunction("ProcessPurchase")]
-    public async Task<PurchaseResult> ProcessPurchase(
-        IExecutionContext context,
-        string orderId)
+    public async Task<PurchaseResult> ProcessPurchase(IExecutionContext context, string orderId)
     {
         try
         {

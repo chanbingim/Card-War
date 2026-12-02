@@ -262,7 +262,7 @@ public class Character : MonoBehaviour, IActionDragHandler
 
         var BasePosition = transform.position;
 
-        float offset = bIsLeft ? -1f : 1f;
+        float offset = bIsLeft ? 1f : -1f;
         var BackVec = offset * transform.right * 0.5f;
         var targetPosition = BackVec + BasePosition;
 
